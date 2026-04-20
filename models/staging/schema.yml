@@ -1,0 +1,33 @@
+version: 2
+models:
+  - name: stg_orders
+    description: The table contains all the orders having status as complete. Amount column has been renamed to revenue and created_at has been renamed to order_date
+    columns:
+      - name: order_id
+        description: unique identifier for each order. Primary key.
+        tests:
+              - unique
+              - not_null
+      - name: customer_id
+        description: Foreign key referencing customer_id in stg_customers.
+      - name: revenue
+        description: the order amount.
+      - name: status
+        description: current status of the order
+      - name: order_date
+        description: The date the order was being placed.
+  - name: stg_customers
+    description: The original customers table where the signup_date has been changed to customer_since.
+    columns:
+      - name: customer_id
+        description: unique identifier for each customer. Primary key.
+        tests:
+               - unique
+               - not_null
+      - name: customer_name
+        description: Full name of the customer
+      - name: city
+        description: City where the customer is located.
+      - name: customer_since
+        description: The date since the customer registered
+

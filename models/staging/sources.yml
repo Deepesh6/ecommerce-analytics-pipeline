@@ -1,0 +1,37 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw tables loaded directly from the source. No transformations applied.
+    schema: raw
+    tables:
+      - name: orders
+        description: Raw orders table containing all orders regardless of status. Includes complete, pending and returned orders.
+        columns:
+          - name: order_id
+            description: Unique identifier for each order. Primary key.
+            tests:
+              - unique
+              - not_null
+          - name: amount
+            description: The order amount in local currency.
+            tests:
+              - not_null
+          - name: status
+            description: Current status of the order.
+          - name: created_at
+            description: The date the order was placed.
+      - name: customers
+        description: Raw customers table containing all registered customers.
+        columns:
+          - name: customer_id
+            description: Unique identifier for each customer. Primary key.
+            tests:
+              - unique
+              - not_null
+          - name: customer_name
+            description: Full name of the customer.
+          - name: city
+            description: City where the customer is located.
+          - name: signup_date
+            description: The date the customer created their account.

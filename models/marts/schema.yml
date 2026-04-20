@@ -1,0 +1,22 @@
+
+version: 2
+
+models:
+  - name: fct_revenue
+    description: "Final revenue table showing total completed order revenue per customer. Excludes returned and pending orders."
+    columns:
+      - name: customer_id
+        description: "Unique identifier for each cutomer. Primary key."
+        tests: 
+            - not_null
+            - unique
+      - name: customer_name
+        description: "Full name of the customer."
+      - name: city
+        description: "City where the customer is located."
+      - name : total_revenue
+        description: "Sum of completed order amounts per customer. Returns and pending orders excluded."
+        tests:
+          - not_null
+      - name: order_count
+        description: "Total number of completed orders placed by the customer."
